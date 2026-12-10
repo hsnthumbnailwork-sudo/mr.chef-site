@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#BF212E">
+<title>Mr. Chef's Cafe | Freshly Made, Lovingly Served</title>
+<style>
+:root{
+  --red:#BF212E;--pink:#F23D7F;--gold:#F2A71B;--orange:#F2911B;
+  --cream:#F2F2F2;--ink:#241313;--muted:#786665;
+  --shadow:0 24px 60px rgba(64,13,20,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fffaf5;color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1160px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 18px;border:1px solid #ffffffa8;border-radius:22px;background:#fffaf0dc;backdrop-filter:blur(18px);box-shadow:0 10px 35px #54141a18}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-1px;color:var(--red);font-size:1.12rem}
+.brand img{width:54px;height:36px;object-fit:contain}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:.88rem;font-weight:750;color:#4a3030}
+.navlinks a{transition:.2s}.navlinks a:hover{color:var(--pink)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;background:var(--red);color:white;padding:13px 21px;font-weight:850;box-shadow:0 9px 20px #bf212e35;transition:transform .25s,box-shadow .25s}
+.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 14px 25px #bf212e45}
+.menu-toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--red)}
+.hero{min-height:780px;padding:150px max(6vw,24px) 95px;position:relative;isolation:isolate;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:35px;background:radial-gradient(circle at 80% 28%,#ffe2bd 0,transparent 31%),linear-gradient(130deg,#fff8ee 0%,#fff1e7 55%,#ffe6e9 100%);perspective:1200px}
+.hero:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:#f2a71b17;right:-160px;top:110px;z-index:-1}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,#fffaf5);z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-size:.78rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;background:#fff;border:1px solid #f5d7c5;padding:10px 15px;border-radius:99px;box-shadow:0 8px 20px #7d291312}
+.eyebrow i{width:8px;height:8px;background:var(--gold);border-radius:50%;display:inline-block}
+h1{font-size:clamp(3.4rem,7.5vw,7rem);line-height:.91;letter-spacing:-.075em;margin:25px 0 22px;font-weight:1000;color:#2b1717}
+h1 span{display:block;color:var(--red);text-shadow:3px 4px 0 #f2a71b2b}
+.hero-copy p{max-width:520px;color:#745f5c;font-size:1.08rem;line-height:1.8;margin-bottom:28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.btn.secondary{background:white;color:var(--red);border:1px solid #f1d5c9;box-shadow:0 8px 20px #61201812}
+.hero-note{margin-top:30px;display:flex;gap:18px;align-items:center;color:#765f5a;font-size:.83rem;font-weight:700}
+.hero-note strong{color:var(--red)}
+.hero-art{position:relative;min-height:490px;display:grid;place-items:center;transform-style:preserve-3d}
+.food-orbit{position:absolute;width:min(440px,90%);aspect-ratio:1;border-radius:50%;border:1px dashed #e9a65d88;transform:rotateX(64deg) rotateZ(-16deg);box-shadow:0 35px 40px #7e34151c}
+.hero-photo{position:relative;width:min(440px,90%);aspect-ratio:1;border-radius:48% 52% 45% 55%/48% 42% 58% 52%;overflow:hidden;transform:rotateY(-13deg) rotateX(8deg) translateZ(35px);box-shadow:25px 35px 0 #f2a71b30,0 45px 80px #6e1b263d;transition:transform .5s}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo:hover{transform:rotateY(-4deg) rotateX(2deg) translateZ(55px) scale(1.025)}
+.float-tag{position:absolute;z-index:2;background:#fff;border-radius:18px;padding:13px 17px;box-shadow:var(--shadow);font-weight:900;transform:translateZ(90px);animation:float 4s ease-in-out infinite}
+.float-tag small{display:block;font-size:.68rem;color:#967b72;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.tag-one{top:48px;right:0;color:var(--red)}.tag-two{bottom:45px;left:0;color:#a95d00;animation-delay:-2s}
+@keyframes float{50%{translate:0 -13px;rotate:2deg}}
+.marquee{background:var(--red);color:#fff;padding:15px 0;overflow:hidden;white-space:nowrap;font-weight:950;letter-spacing:2px;font-size:.85rem}
+.marquee div{display:inline-block;animation:marquee 28s linear infinite}
+.marquee span{margin:0 25px;color:var(--gold)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:105px max(6vw,24px);position:relative}
+.section-head{text-align:center;max-width:700px;margin:0 auto 52px}
+.kicker{color:var(--pink);font-size:.75rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:950}
+.section-head h2{font-size:clamp(2.4rem,5vw,4.5rem);letter-spacing:-.06em;line-height:1;margin:14px 0;color:#2c1717}
+.section-head p{color:var(--muted);line-height:1.75}
+.featured{background:#fffaf5;overflow:hidden}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1160px;margin:auto;perspective:1100px}
+.food-card{background:#fff;border-radius:25px;padding:12px 12px 22px;box-shadow:0 15px 45px #6c252012;border:1px solid #f5e5d9;transform-style:preserve-3d;transition:transform .25s,box-shadow .25s;will-change:transform}
+.food-card:hover{box-shadow:0 28px 55px #6c252025}
+.food-card .pic{height:240px;border-radius:18px;overflow:hidden;position:relative;background:#f9e4d0}
+.food-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.food-card:hover img{transform:scale(1.08)}
+.food-card .pill{position:absolute;left:13px;top:13px;background:var(--gold);color:#482309;padding:7px 11px;border-radius:99px;font-size:.72rem;font-weight:950}
+.food-info{padding:18px 8px 0;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.food-info h3{font-size:1.2rem;letter-spacing:-.5px}.food-info p{font-size:.85rem;color:#927d77;margin-top:6px;line-height:1.5}
+.price{color:var(--red);font-weight:1000;font-size:1.15rem;white-space:nowrap}
+.menu-band{background:linear-gradient(120deg,var(--red),#8e1825);color:white;display:grid;grid-template-columns:1fr .8fr;gap:45px;align-items:center;overflow:hidden}
+.menu-band .kicker{color:#ffd17a}.menu-band h2{font-size:clamp(2.5rem,5vw,4.8rem);line-height:.98;letter-spacing:-.06em;margin:15px 0}
+.menu-band p{color:#ffe6df;line-height:1.8;max-width:530px;margin-bottom:25px}
+.menu-preview{background:#fff;border-radius:20px;padding:10px;box-shadow:18px 22px 0 #f2a71b50;transform:rotateY(-10deg) rotateZ(2deg);transition:.5s}
+.menu-preview:hover{transform:rotateY(0) rotateZ(0) translateY(-8px)}
+.menu-preview img{width:100%;display:block;border-radius:13px}
+.menu-preview-note{text-align:center;color:#ffe5b4;font-size:.78rem;margin-top:30px}
+.about{background:#fff}
+.about-layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-visual{position:relative;min-height:430px;display:grid;place-items:center;perspective:1000px}
+.about-visual .photo-a{width:75%;height:370px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow);transform:rotateY(12deg) rotateZ(-4deg)}
+.about-stamp{position:absolute;right:0;bottom:12px;width:135px;height:135px;border-radius:50%;background:var(--gold);color:#49260a;display:grid;place-items:center;text-align:center;font-weight:1000;line-height:1.15;border:8px solid #fff;box-shadow:0 10px 30px #7e391d30;transform:rotate(10deg)}
+.about-copy h2{font-size:clamp(2.4rem,5vw,4.2rem);line-height:.98;letter-spacing:-.06em;margin:15px 0 22px}
+.about-copy p{color:var(--muted);line-height:1.85;margin-bottom:20px}
+.stats{display:flex;gap:30px;margin-top:28px}.stat strong{display:block;color:var(--red);font-size:1.8rem;font-weight:1000}.stat span{font-size:.75rem;color:#8c7771;font-weight:750}
+.branches{background:#fff1e9}
+.branch-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.branch-card{border-radius:26px;background:white;overflow:hidden;box-shadow:0 18px 45px #792b1a12}
+.branch-photo{height:245px;background:linear-gradient(135deg,#f2a71b,#f23d7f);display:grid;place-items:center;color:#fff;text-align:center;padding:20px;position:relative;overflow:hidden}
+.branch-photo:before,.branch-photo:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff66;border-radius:50%}
+.branch-photo:after{width:300px;height:300px}
+.branch-photo .placeholder{position:relative;z-index:1;font-size:.8rem;font-weight:850;letter-spacing:1px;text-transform:uppercase}
+.branch-photo .placeholder b{display:block;font-size:2.2rem;letter-spacing:-1px;text-transform:none;margin-bottom:8px}
+.branch-body{padding:24px}.branch-body h3{font-size:1.35rem;margin-bottom:7px}.branch-body p{color:var(--muted);line-height:1.7;font-size:.9rem}
+.contact{background:#241313;color:white;overflow:hidden}
+.contact:before{content:"";position:absolute;width:450px;height:450px;right:-120px;top:-140px;border-radius:50%;background:#bf212e55;filter:blur(2px)}
+.contact-wrap{max-width:1100px;margin:auto;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.contact h2{font-size:clamp(2.7rem,5vw,4.8rem);line-height:.95;letter-spacing:-.06em;margin:15px 0 20px}
+.contact p{color:#d7c2bd;line-height:1.8;margin-bottom:25px}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+.contact-actions .btn{background:var(--gold);color:#351a09;box-shadow:none}.contact-actions .btn.whatsapp{background:#fff;color:#1f6c3b}
+.contact-card{background:#ffffff0d;border:1px solid #ffffff24;border-radius:25px;padding:30px;backdrop-filter:blur(12px)}
+.contact-row{display:flex;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid #ffffff1c}.contact-row:last-child{border:0}
+.contact-icon{width:43px;height:43px;border-radius:14px;background:#f23d7f2b;display:grid;place-items:center;font-size:1.25rem}
+.contact-row small{display:block;color:#c8aaa4;margin-bottom:4px}.contact-row strong{font-size:1rem}
+footer{background:#170d0d;color:#a88d87;padding:24px max(6vw,24px);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.8rem}
+footer strong{color:#fff}
+.reveal{opacity:0;transform:translateY(45px) rotateX(5deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0) rotateX(0)}
+.tilt{transform-style:preserve-3d}
+@media(max-width:850px){
+ .navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#fffaf5;border-radius:18px;box-shadow:var(--shadow);flex-direction:column;gap:18px}
+ .navlinks.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:135px;gap:5px}.hero-copy p{margin-left:auto;margin-right:auto}.hero-actions,.hero-note{justify-content:center}
+ .hero-art{min-height:390px}.hero-photo{width:min(350px,80vw)}.food-grid{grid-template-columns:repeat(2,1fr)}
+ .menu-band,.about-layout,.contact-wrap{grid-template-columns:1fr}.menu-band{gap:35px}.menu-preview{max-width:550px;margin:auto}
+ .about-layout{gap:30px}.about-visual{min-height:360px}.about-visual .photo-a{height:320px}
+}
+@media(max-width:560px){
+ section{padding:78px 20px}.hero{padding-left:20px;padding-right:20px;min-height:auto}.hero-art{min-height:320px}
+ .float-tag{font-size:.82rem;padding:10px 12px}.tag-one{right:-2px;top:22px}.tag-two{left:-2px;bottom:20px}
+ .food-grid,.branch-grid{grid-template-columns:1fr}.food-card .pic{height:235px}
+ .stats{gap:18px}.stat strong{font-size:1.5rem}.contact-card{padding:20px}
+ footer{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="#home"><img src="https://i.ibb.co/tTYTr2HC/Mr-Chef-s-Cafe-Logo.png" alt="Mr. Chef logo"><span>MR. CHEF</span></a>
+  <div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#specials">Our Specials</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a href="#branches">Branches</a><a href="#contact">Contact</a></div>
+  <a class="nav-cta" href="https://wa.me/919410848005" target="_blank" rel="noopener">Order on WhatsApp ↗</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy reveal">
+  <div class="eyebrow"><i></i> GOOD FOOD. GOOD MOOD.</div>
+  <h1>Made with<br><span>love & flavour.</span></h1>
+  <p>Welcome to Mr. Chef's Cafe — your spot for delicious bites, cheesy favourites, refreshing shakes and little moments worth sharing.</p>
+  <div class="hero-actions"><a class="btn" href="#menu">Explore the menu <span>↗</span></a><a class="btn secondary" href="#contact">Get in touch</a></div>
+  <div class="hero-note"><span>🍔 Freshly prepared</span><span>•</span><span><strong>Big flavour</strong> in every bite</span></div>
+ </div>
+ <div class="hero-art reveal" id="heroArt">
+  <div class="food-orbit"></div>
+  <div class="hero-photo"><img src="https://i.ibb.co/DXF35xB/kullad-pizza.png" alt="Mr. Chef's signature kullad pizza"></div>
+  <div class="float-tag tag-one">⭐ Fan favourite<small>Try our Kullad Pizza</small></div>
+  <div class="float-tag tag-two">₹50<small>Kullad Pizza</small></div>
+ </div>
+</section>
+<div class="marquee"><div>BURGERS <span>✦</span> PIZZAS <span>✦</span> SHAKES <span>✦</span> PASTA <span>✦</span> GARLIC BREAD <span>✦</span> GOOD TIMES <span>✦</span> BURGERS <span>✦</span> PIZZAS <span>✦</span> SHAKES <span>✦</span> PASTA <span>✦</span> GARLIC BREAD <span>✦</span> GOOD TIMES <span>✦</span></div></div>
+
+<section class="featured" id="specials">
+ <div class="section-head reveal"><div class="kicker">A little something special</div><h2>Cravings, meet<br>your match.</h2><p>Take a look at some of the favourites from the Mr. Chef kitchen.</p></div>
+ <div class="food-grid">
+  <article class="food-card reveal tilt"><div class="pic"><img src="https://i.ibb.co/DXF35xB/kullad-pizza.png" alt="Kullad pizza"><span class="pill">MUST TRY</span></div><div class="food-info"><div><h3>Kullad Pizza</h3><p>A fun, cheesy pizza experience.</p></div><div class="price">₹50</div></div></article>
+  <article class="food-card reveal tilt"><div class="pic"><img src="https://i.ibb.co/Df3htj0d/garlic-bread.png" alt="Garlic bread"><span class="pill">GOLDEN & CRISPY</span></div><div class="food-info"><div><h3>Garlic Bread</h3><p>Toasty, buttery and full of flavour.</p></div><div class="price">₹80</div></div></article>
+  <article class="food-card reveal tilt"><div class="pic"><img src="https://i.ibb.co/B5XSNvZX/chocolate-lava-cake-poster.png" alt="Chocolate lava cake"><span class="pill">SWEET TREAT</span></div><div class="food-info"><div><h3>Choco Lava Cake</h3><p>A chocolatey centre for dessert lovers.</p></div><div class="price">₹50</div></div></article>
+  <article class="food-card reveal tilt"><div class="pic"><img src="https://i.ibb.co/m5yNL6Ly/oreo-milkshake.png" alt="Oreo milkshake"><span class="pill">COOL & CREAMY</span></div><div class="food-info"><div><h3>Oreo Shake</h3><p>A creamy, cookie-filled shake.</p></div><div class="price">₹80</div></div></article>
+  <article class="food-card reveal tilt"><div class="pic"><img src="https://i.ibb.co/Y49C52DW/red-sauce-pasta.png" alt="Red sauce pasta"><span class="pill">COMFORT FOOD</span></div><div class="food-info"><div><h3>Red Sauce Pasta</h3><p>A saucy, satisfying classic.</p></div><div class="price">₹75</div></div></article>
+  <article class="food-card reveal tilt"><div class="pic"><img src="https://i.ibb.co/Df3htj0d/garlic-bread.png" alt="Freshly baked cafe special"><span class="pill">MADE WITH LOVE</span></div><div class="food-info"><div><h3>More to discover</h3><p>Find your next favourite on our full menu.</p></div><div class="price">♥</div></div></article>
+ </div>
+</section>
+
+<section class="menu-band" id="menu">
+ <div class="reveal"><div class="kicker">The good stuff</div><h2>So many choices.<br>One happy place.</h2><p>From burgers and fries to pizzas, pasta, shakes and desserts — there's something for every kind of craving. Browse the menu poster for the full selection and latest listed prices.</p><a class="btn" href="https://i.ibb.co/VcbXqpwm/New-Project.png" target="_blank" rel="noopener">View full menu ↗</a><div class="menu-preview-note">Tap “View full menu” to open the complete menu image.</div></div>
+ <a class="menu-preview reveal" href="https://i.ibb.co/VcbXqpwm/New-Project.png" target="_blank" rel="noopener" aria-label="Open full Mr Chef menu"><img src="https://i.ibb.co/VcbXqpwm/New-Project.png" alt="Mr. Chef full food menu poster"></a>
+</section>
+
+<section class="about" id="about">
+ <div class="about-layout">
+  <div class="about-visual reveal"><img class="photo-a" src="https://i.ibb.co/B5XSNvZX/chocolate-lava-cake-poster.png" alt="Mr. Chef chocolate lava cake"><div class="about-stamp">MADE<br>FRESH<br>WITH ♥</div></div>
+  <div class="about-copy reveal"><div class="kicker">A warm welcome</div><h2>More than a meal.<br>It's a mood.</h2><p>At Mr. Chef's Cafe, we believe good food brings people together. Whether you're stopping by for a quick bite, catching up with friends or treating yourself, we're here to make it tasty.</p><p>Come hungry, leave happy — and come back for your favourites.</p><div class="stats"><div class="stat"><strong>🍔</strong><span>Fresh bites</span></div><div class="stat"><strong>🍕</strong><span>Cheesy moments</span></div><div class="stat"><strong>🥤</strong><span>Cool sips</span></div></div></div>
+ </div>
+</section>
+
+<section class="branches" id="branches">
+ <div class="section-head reveal"><div class="kicker">Find your Mr. Chef</div><h2>Come say hello.</h2><p>Visit us and enjoy your favourites fresh from the kitchen.</p></div>
+ <div class="branch-grid">
+  <article class="branch-card reveal"><div class="branch-photo"><div class="placeholder"><b>Mr. Chef's Cafe</b>Main Bazar · Deoband</div></div><div class="branch-body"><h3>Main Bazar, Deoband</h3><p>Our listed main-bazar location. Call us for directions, timings or order enquiries.</p></div></article>
+  <article class="branch-card reveal"><div class="branch-photo" style="background:linear-gradient(135deg,#BF212E,#F2911B)"><div class="placeholder"><b>Mr. Chef</b>Our second branch</div></div><div class="branch-body"><h3>Second Branch</h3><p>Branch address and details can be added here. The branch photo can be placed in this card once supplied.</p></div></article>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="contact-wrap">
+  <div class="reveal"><div class="kicker" style="color:#F2A71B">Let's connect</div><h2>Got a craving?<br>Let's talk.</h2><p>Questions, orders or just want to know more? Give us a call or send a WhatsApp message. We'd love to hear from you.</p><div class="contact-actions"><a class="btn" href="tel:+919410848005">☎ Call Mr. Chef</a><a class="btn whatsapp" href="https://wa.me/919410848005" target="_blank" rel="noopener">WhatsApp ↗</a></div></div>
+  <div class="contact-card reveal">
+   <div class="contact-row"><div class="contact-icon">☎</div><div><small>Call us</small><strong><a href="tel:+919410848005">9410848005</a></strong></div></div>
+   <div class="contact-row"><div class="contact-icon">✉</div><div><small>Email</small><strong><a href="mailto:mrchef@gmail.com">mrchef@gmail.com</a></strong></div></div>
+   <div class="contact-row"><div class="contact-icon">⌖</div><div><small>Find us</small><strong>Main Bazar, Deoband</strong></div></div>
+   <div class="contact-row"><div class="contact-icon">◷</div><div><small>Opening hours</small><strong>Please call to confirm timings</strong></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> <strong>Mr. Chef's Cafe.</strong> Made with flavour.</span><span>Good food. Great company. ♥</span></footer>
+
+<script>
+const toggle=document.getElementById('menuToggle');
+const links=document.getElementById('navlinks');
+toggle.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+},{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Subtle pointer-based 3D tilt on food cards (disabled for touch / reduced-motion).
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.querySelectorAll('.food-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   card.style.transform=`perspective(900px) rotateX(${(0.5-y)*9}deg) rotateY(${(x-0.5)*10}deg) translateY(-5px)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='perspective(900px) rotateX(0) rotateY(0) translateY(0)');
+ });
+ const hero=document.getElementById('heroArt');
+ hero.addEventListener('mousemove',e=>{
+  const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  hero.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`;
+ });
+ hero.addEventListener('mouseleave',()=>hero.style.transform='rotateY(0) rotateX(0)');
+}
+</script>
+</body>
+</html>
